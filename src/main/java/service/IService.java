@@ -1,4 +1,5 @@
 package service;
 
-public interface IService {
+public interface IService extends IServiceQuery, IServiceUpdate {
+
 }
