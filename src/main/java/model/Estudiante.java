@@ -50,4 +50,14 @@ public class Estudiante extends BaseEntity{
     public void setCif(String cif) {
         this.cif = cif;
     }
+
+    @Override
+    public String toString() {
+        return "Estudiante{" +
+                "nombre='" + nombre + '\'' +
+                ", apellido='" + apellido + '\'' +
+                ", email='" + email + '\'' +
+                ", cif='" + cif + '\'' +
+                '}';
+    }
 }

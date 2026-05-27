@@ -1,5 +1,7 @@
 package model;
 
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import org.hibernate.annotations.UuidGenerator;
@@ -9,7 +11,7 @@ import java.util.UUID;
 @MappedSuperclass
 public class BaseEntity {
     @Id
-    @UuidGenerator
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     public UUID getId() {
