@@ -49,7 +49,10 @@ public class Service implements IService {
             em.getTransaction().commit();
         }
         catch(Exception e){
-            em.getTransaction().rollback();
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            e.printStackTrace();
         }
         finally {
             em.close();
@@ -65,7 +68,9 @@ public class Service implements IService {
             em.getTransaction().commit();
         }
         catch(Exception e){
-            em.getTransaction().rollback();
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
             e.printStackTrace();
         }
         finally {
@@ -78,11 +83,16 @@ public class Service implements IService {
         EntityManager em = EntityManagerAdmin.getInstance();
         try{
             em.getTransaction().begin();
+            if (!em.contains(entity)) {
+                entity = em.merge(entity);
+            }
             em.remove(entity);
             em.getTransaction().commit();
         }
         catch(Exception e){
-            em.getTransaction().rollback();
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
             e.printStackTrace();
         }
         finally {
